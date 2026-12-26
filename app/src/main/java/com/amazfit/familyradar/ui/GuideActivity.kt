@@ -52,6 +52,14 @@ BƯỚC 4 — Mẹo đo khoảng cách chính xác hơn
 • Sóng Bluetooth bị giảm khi có tường bê tông, thang máy hoặc đám đông che chắn — khoảng cách hiển thị là ước lượng từ cường độ sóng (RSSI).
 • Bạn nên đi thử ở khoảng cách thực tế (vd 10m), xem chỉ số mét hiển thị trên màn hình rồi kéo thanh ngưỡng cho phù hợp nhất với môi trường thực tế.
 • Hãy tắt "Tối ưu hóa pin" (Battery Optimization) cho app này để Android không tự đóng dịch vụ quét ngầm.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BƯỚC 5 — Cài ứng dụng Radar Mũi Tên lên mặt đồng hồ T-Rex 2 (tùy chọn)
+
+1. Khi Radar trên điện thoại đang BẬT, app tự mở cầu nối nội bộ hoàn toàn offline (127.0.0.1:8765).
+2. Cài gói Mini Program "Family Radar" (trong thư mục zepp-watch-app / trang Release GitHub) lên T-Rex 2 qua Zepp App Developer Mode (Hồ sơ → Cài đặt → Giới thiệu → chạm 7 lần vào logo Zepp để bật Chế độ nhà phát triển).
+3. Mở app "Family Radar" ngay trên đồng hồ T-Rex 2 để xem giao diện Radar với nhiều mũi tên màu kèm tên + khoảng cách của từng thành viên!
         """.trimIndent()
     }
 }

@@ -33,6 +33,7 @@ import java.util.Locale
 class BleProximityService : Service() {
 
     private lateinit var repository: MemberRepository
+    private lateinit var localRadarServer: LocalRadarServer
     private val tracker = ProximityTracker()
     private val handler = Handler(Looper.getMainLooper())
 
@@ -100,6 +101,7 @@ class BleProximityService : Service() {
     override fun onCreate() {
         super.onCreate()
         repository = MemberRepository(this)
+        localRadarServer = LocalRadarServer(repository)
         NotificationHelper.ensureChannels(this)
         registerReceiver(
             bluetoothStateReceiver,
@@ -126,6 +128,7 @@ class BleProximityService : Service() {
             else -> {
                 reloadMembers()
                 startInForeground()
+                localRadarServer.start()
                 repository.setRadarEnabledByUser(true)
                 startBleScan()
                 handler.removeCallbacks(tickRunnable)
@@ -141,6 +144,7 @@ class BleProximityService : Service() {
         handler.removeCallbacks(tickRunnable)
         handler.removeCallbacks(scanRestartRunnable)
         stopBleScan()
+        localRadarServer.stop()
         try {
             unregisterReceiver(bluetoothStateReceiver)
         } catch (_: Exception) {

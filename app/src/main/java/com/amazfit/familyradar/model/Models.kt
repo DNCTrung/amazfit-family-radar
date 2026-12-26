@@ -26,12 +26,19 @@ data class FamilyMember(
         get() = macAddress.trim().uppercase()
 }
 
+enum class SignalTrend {
+    APPROACHING,
+    RECEDING,
+    STEADY
+}
+
 data class MemberLiveState(
     val memberId: String,
     val rawRssi: Int? = null,
     val smoothedRssi: Double? = null,
     val estimatedDistanceMeters: Double? = null,
     val zone: ProximityZone = ProximityZone.UNKNOWN,
+    val trend: SignalTrend = SignalTrend.STEADY,
     val lastSeenMs: Long = 0L,
     val lastNearAlertMs: Long = 0L,
     val lastFarAlertMs: Long = 0L,

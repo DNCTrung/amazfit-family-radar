@@ -3,6 +3,7 @@ package com.amazfit.familyradar.engine
 import com.amazfit.familyradar.model.FamilyMember
 import com.amazfit.familyradar.model.MemberLiveState
 import com.amazfit.familyradar.model.ProximityZone
+import com.amazfit.familyradar.model.SignalTrend
 import kotlin.math.max
 import kotlin.math.pow
 
@@ -157,11 +158,20 @@ class ProximityTracker(
             }
         }
 
+        val prevSmoothed = prev.smoothedRssi
+        val trend = when {
+            prevSmoothed == null || prev.zone == ProximityZone.LOST -> SignalTrend.STEADY
+            smoothed - prevSmoothed >= 1.5 -> SignalTrend.APPROACHING
+            prevSmoothed - smoothed >= 1.5 -> SignalTrend.RECEDING
+            else -> prev.trend
+        }
+
         states[member.id] = prev.copy(
             rawRssi = rawRssi,
             smoothedRssi = smoothed,
             estimatedDistanceMeters = distance,
             zone = newZone,
+            trend = trend,
             lastSeenMs = nowMs,
             lastNearAlertMs = lastNearAlertMs,
             lastFarAlertMs = lastFarAlertMs,
@@ -211,6 +221,7 @@ class ProximityTracker(
 
                 states[member.id] = prev.copy(
                     zone = ProximityZone.LOST,
+                    trend = SignalTrend.STEADY,
                     smoothedRssi = null,
                     rawRssi = null,
                     farSinceMs = 0L,

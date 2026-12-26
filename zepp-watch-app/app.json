@@ -1,0 +1,59 @@
+{
+  "configVersion": "v2",
+  "app": {
+    "appId": 1068421,
+    "appName": "Family Radar",
+    "appType": "app",
+    "version": {
+      "code": 1,
+      "name": "1.1.0"
+    },
+    "vender": "DNCTrung",
+    "description": "Radar nhieu mui ten hien thi ten & khoang cach thanh vien gia dinh cho Amazfit T-Rex 2",
+    "icon": "icon.png"
+  },
+  "permissions": [
+    "device:os.local_storage"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "2.0.0",
+      "target": "2.1.0",
+      "minVersion": "2.0.0"
+    }
+  },
+  "targets": {
+    "t-rex-2": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "t-rex-2",
+          "deviceSource": 418
+        },
+        {
+          "name": "t-rex-2-2",
+          "deviceSource": 419
+        }
+      ],
+      "designWidth": 454
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Family Radar"
+    }
+  },
+  "defaultLanguage": "en-US"
+}

@@ -9,3 +9,7 @@ captures/
 .externalNativeBuild/
 .cxx/
 *.apk
+*.zab
+zepp-watch-app/node_modules/
+zepp-watch-app/dist/
+

@@ -126,6 +126,22 @@ class ProximityTrackerTest {
     }
 
     @Test
+    fun signalTrend_detectsApproachingAndReceding() {
+        val tracker = ProximityTracker(emaAlpha = 1.0)
+        val member = sampleMember()
+        tracker.syncMembers(listOf(member))
+
+        tracker.onPacketReceived(member, -80, nowMs = 1_000L)
+        assertEquals(com.amazfit.familyradar.model.SignalTrend.STEADY, tracker.getState(member.id).trend)
+
+        tracker.onPacketReceived(member, -74, nowMs = 2_000L)
+        assertEquals(com.amazfit.familyradar.model.SignalTrend.APPROACHING, tracker.getState(member.id).trend)
+
+        tracker.onPacketReceived(member, -82, nowMs = 3_000L)
+        assertEquals(com.amazfit.familyradar.model.SignalTrend.RECEDING, tracker.getState(member.id).trend)
+    }
+
+    @Test
     fun amazfitDetector_identifiesWatchesByNameUuidAndManufacturerId() {
         assertTrue(AmazfitDetector.isAmazfitWatch("Amazfit T-Rex 2"))
         assertTrue(AmazfitDetector.isAmazfitWatch("Zepp E Circle"))
