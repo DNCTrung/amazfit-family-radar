@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Amazfit Family Radar</string>
+    <string name="radar_subtitle">Cảnh báo cự ly gia đình • Đẩy rung sang T-Rex 2</string>
+    <string name="status_running">Đang quét Bluetooth ngầm</string>
+    <string name="status_stopped">Radar đang tắt</string>
+    <string name="btn_start_radar">BẬT RADAR</string>
+    <string name="btn_stop_radar">TẮT RADAR</string>
+    <string name="btn_add_watch">+ Thêm đồng hồ</string>
+    <string name="btn_test_watch">🔔 Thử rung T-Rex 2</string>
+    <string name="btn_guide">📖 Hướng dẫn Zepp</string>
+    <string name="section_members">Thành viên đang theo dõi</string>
+    <string name="section_logs">Lịch sử cảnh báo gần đây</string>
+    <string name="empty_members">Chưa có đồng hồ người thân nào.\nBấm "+ Thêm đồng hồ" để quét đồng hồ Amazfit xung quanh.</string>
+    <string name="empty_logs">Chưa có cảnh báo nào được gửi.</string>
+    <string name="scan_title">Quét đồng hồ Amazfit xung quanh</string>
+    <string name="guide_title">Hướng dẫn kết nối T-Rex 2 &amp; Zepp</string>
+</resources>
